@@ -37,4 +37,9 @@ public enum SFXType
     Dash,
     Jump,
     GameOver,
+    PickMove,       // 드래프트/라운드픽 커서 이동
+    PickConfirm,    // 픽 확정
+    TimerTick,      // 타이머 임박 틱
+    RoundReveal,    // 동시 공개 연출
+    MatchWin,       // 매치 승리
 }

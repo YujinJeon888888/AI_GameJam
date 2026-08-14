@@ -47,7 +47,8 @@ public class CutscenePlayer : MonoBehaviour
 
     void Update()
     {
-        if (skippable && player.isPlaying && SkipPressed()) Stop();
+        // isPlaying 대신 screen.enabled — WebGL autoplay 차단으로 영상이 안 돌아도 스킵 가능해야 함
+        if (skippable && screen.enabled && SkipPressed()) Stop();
     }
 
     static bool SkipPressed()
