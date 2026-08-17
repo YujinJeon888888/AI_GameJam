@@ -137,6 +137,7 @@ MonoBehaviour:
   fileName: cutscene.mp4
   screen: {fileID: 7096979300544609371}
   skippable: 1
+  playOnStart: 1
 --- !u!1 &7776186529163846845
 GameObject:
   m_ObjectHideFlags: 0

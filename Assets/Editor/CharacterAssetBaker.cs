@@ -18,6 +18,13 @@ public static class CharacterAssetBaker
         ("스텔라", 2, HandType.Paper),
     };
 
+    /// <summary>캐릭터 일러 로드 — UI용 임포트 설정(FullRect 등) 보정 후 반환.</summary>
+    static Sprite LoadCharSprite(string path)
+    {
+        if (!SpriteImportUtil.EnsureUISprite(path)) return null;
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
+
     [MenuItem("Tools/Game/1. Bake Character Assets")]
     public static void Bake()
     {
@@ -39,6 +46,9 @@ public static class CharacterAssetBaker
             so.displayName = Defs[i].name;
             so.cost = Defs[i].cost;
             so.hand = Defs[i].hand;
+            // 아트 규칙: char_{타입}_{코스트}.png = 전신, head_{타입}_{코스트}.png = 두상 크롭
+            so.sprite = LoadCharSprite($"{Dir}/char_{Defs[i].hand}_{Defs[i].cost}.png");
+            so.head = LoadCharSprite($"{Dir}/head_{Defs[i].hand}_{Defs[i].cost}.png");
             EditorUtility.SetDirty(so);
             chars[i] = so;
         }

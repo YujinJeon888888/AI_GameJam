@@ -20,6 +20,14 @@ public static class Judge
         return ((int)b - (int)a + 3) % 3 == 2 ? Outcome.P1 : Outcome.P2;
     }
 
+    /// <summary>코스트를 별로 — 0코스트는 빈 문자열.</summary>
+    public static string CostStars(int cost) => cost switch
+    {
+        1 => "★",
+        2 => "★★",
+        _ => "",
+    };
+
     public static string HandToKorean(HandType h) => h switch
     {
         HandType.Scissors => "가위",

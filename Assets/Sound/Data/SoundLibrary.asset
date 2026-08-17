@@ -20,7 +20,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 1955d049dc9b44b6c98af9e7d84300d9, type: 3}
   - type: 2
     clips:
-    - {fileID: 8300000, guid: 42f3481bfd7864d46902db98fb2f5663, type: 3}
+    - {fileID: 8300000, guid: 8378807d371fc264f9628946390df8d1, type: 3}
   - type: 3
     clips:
     - {fileID: 8300000, guid: 21825c5631e474df59fa1cd3b45a9f37, type: 3}
@@ -51,6 +51,30 @@ MonoBehaviour:
   - type: 12
     clips:
     - {fileID: 8300000, guid: 7fb1445db77f64d82b7250d2f05d425e, type: 3}
+  - type: 13
+    clips:
+    - {fileID: 8300000, guid: 8378807d371fc264f9628946390df8d1, type: 3}
+  - type: 14
+    clips:
+    - {fileID: 8300000, guid: 47ec73b19b157514d83a7c49f9b95463, type: 3}
+  - type: 18
+    clips:
+    - {fileID: 8300000, guid: 5e569d2a692222842bfc96e94520ab9a, type: 3}
+  - type: 19
+    clips:
+    - {fileID: 8300000, guid: 86aa66a501648034f8ec69ba5d404514, type: 3}
+  - type: 20
+    clips:
+    - {fileID: 8300000, guid: 77d6356f3f181f04c86c084a2ff5267d, type: 3}
+  - type: 21
+    clips:
+    - {fileID: 8300000, guid: 51493846345db98448f3d6829f5b55ba, type: 3}
+  - type: 16
+    clips:
+    - {fileID: 8300000, guid: 1739ff78014ab3f44a5757aede3c7ea9, type: 3}
+  - type: 17
+    clips:
+    - {fileID: 8300000, guid: 98046261e6947b64eb462140e10a5b35, type: 3}
   bgmEntries:
   - phase: 0
     clip: {fileID: 8300000, guid: 7fc011adfdae0864e82134e5df56f0b5, type: 3}
@@ -59,4 +83,10 @@ MonoBehaviour:
   - phase: 2
     clip: {fileID: 8300000, guid: ca2dd57d7ca9d42b3a0145c570ec88e4, type: 3}
   - phase: 3
-    clip: {fileID: 8300000, guid: ca2dd57d7ca9d42b3a0145c570ec88e4, type: 3}
+    clip: {fileID: 8300000, guid: 3dcb33dfb35046e40a6f1ede3e1f1e6a, type: 3}
+  - phase: 4
+    clip: {fileID: 8300000, guid: 94bdad523e59c6944a998a75be1eebbf, type: 3}
+  - phase: 5
+    clip: {fileID: 8300000, guid: 36e16a2c6a1d8a14ab26b81fefe0fcac, type: 3}
+  - phase: 6
+    clip: {fileID: 8300000, guid: 8596a7faaf5d36e4baee84930a049800, type: 3}

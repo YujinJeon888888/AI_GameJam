@@ -65,5 +65,8 @@ public static class WebGLBuilder
         PlayerSettings.WebGL.dataCaching = true;
         PlayerSettings.WebGL.template = "APPLICATION:Default";
         PlayerSettings.runInBackground = true;
+        // 16:9 캔버스 — UI 기준 해상도(1920×1080)와 같은 비율. itch 임베드도 이 비율로
+        PlayerSettings.defaultWebScreenWidth = 1280;
+        PlayerSettings.defaultWebScreenHeight = 720;
     }
 }

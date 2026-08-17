@@ -198,6 +198,20 @@ public class SoundManager : Singleton<SoundManager>
 
  
 
+    // ── BGM 덕킹 (연출용 임시 볼륨 다운 — 믹서/PlayerPrefs 안 건드림) ──
+    Tween _duckTween;
+
+    /// <summary>BGM 소스 볼륨 임시 덕킹. RestoreBGMDuck으로 복귀.</summary>
+    public void DuckBGM(float level, float fade = 0.15f)
+    {
+        if (_bgmSource == null) return;
+        _duckTween?.Kill();
+        _duckTween = _bgmSource.DOFade(Mathf.Clamp01(level), fade);
+    }
+
+    /// <summary>덕킹 해제 — 원래 볼륨으로 복귀.</summary>
+    public void RestoreBGMDuck(float fade = 0.5f) => DuckBGM(kBgmVolume, fade);
+
     /// <summary>BGM 즉시 정지.</summary>
     public void StopBGM()
     {
@@ -222,10 +236,21 @@ public class SoundManager : Singleton<SoundManager>
     /// <summary>2D 효과음 (거리 무관).</summary>
     public void PlaySFX(SFXType type) => PlaySFX(PickClip(type));
 
+    /// <summary>2D 효과음 + 피치 (코스트별 확정음 차등 등). 짧은 클립 전용 — 소스 피치를 바꿔 재생.</summary>
+    public void PlaySFX(SFXType type, float pitch)
+    {
+        var clip = PickClip(type);
+        if (clip == null || _sfx2D == null) return;
+        _sfx2D.pitch = pitch;
+        _sfx2D.PlayOneShot(clip);
+    }
+
     /// <summary>2D 효과음 — 클립 직접 지정(미등록 1회성).</summary>
     public void PlaySFX(AudioClip clip)
     {
-        if (clip != null) _sfx2D.PlayOneShot(clip);   // 한 소스로 겹쳐 재생
+        if (clip == null) return;
+        _sfx2D.pitch = 1f;          // 피치 버전 호출 잔재 리셋
+        _sfx2D.PlayOneShot(clip);   // 한 소스로 겹쳐 재생
     }
 
     /// <summary>3D 효과음 (월드 위치 기준 — 멀면 작게).</summary>

@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: "\uB808\uC774\uB098"
   cost: 2
   hand: 1
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 8a84f6745f8d1d6449eafa4d54c745c7, type: 3}
+  head: {fileID: 21300000, guid: 4bd22d9ce04f8ea469c6912448746349, type: 3}

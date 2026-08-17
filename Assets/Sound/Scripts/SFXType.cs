@@ -39,7 +39,11 @@ public enum SFXType
     GameOver,
     PickMove,       // 드래프트/라운드픽 커서 이동
     PickConfirm,    // 픽 확정
-    TimerTick,      // 타이머 임박 틱
+    TimerTick,      // 타이머 초 단위 틱
     RoundReveal,    // 동시 공개 연출
     MatchWin,       // 매치 승리
+    Deny,           // 예산 부족 등 제약 경고
+    TurnSwitch,     // 드래프트 턴 전환
+    DraftComplete,  // 5픽 완료 팡파레
+    CallBeat,       // "가위~바위~보!" 콜 박자
 }

@@ -48,6 +48,9 @@ public class UIManager : Singleton<UIManager>
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
+        // 화면비에 따라 기준축 자동 전환 — 21:9/16:10 등에서 UI가 잘리지 않게
+        if (root.GetComponent<ResolutionFitter>() == null)
+            root.AddComponent<ResolutionFitter>();
         return root;
     }
 
@@ -62,10 +65,11 @@ public class UIManager : Singleton<UIManager>
         }
 
         name ??= typeof(T).Name;
-        var go = Instantiate(_loader.Load($"UI/HUD/{name}"));
+        // 부모(Canvas) 지정 후 Instantiate — 컴포넌트 Awake(예: TextAnimator)가 캔버스 없는 상태에서
+        // TMP 메시를 생성하다 NRE 나는 문제 방지
+        var go = Instantiate(_loader.Load($"UI/HUD/{name}"), HUDRoot.transform, false);
         var ui = go.GetComponent<T>();
         if (ui == null) ui = go.AddComponent<T>();
-        go.transform.SetParent(HUDRoot.transform, false);
         ui.Init();
         _hudCache[typeof(T)] = ui;
         return ui;

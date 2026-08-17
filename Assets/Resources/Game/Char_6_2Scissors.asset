@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: "\uC720\uD0A4"
   cost: 2
   hand: 0
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 598cb9d0aafae0e4f8731fd16850386d, type: 3}
+  head: {fileID: 21300000, guid: 5426ceb109e3507458a9717ae5b4677f, type: 3}
